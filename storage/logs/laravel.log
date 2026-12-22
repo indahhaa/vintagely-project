@@ -1,0 +1,22 @@
+[2026-12-22 13:37:16] local.ERROR: copy(C:\laragon\www\vintagely-project\config/app.php): Failed to open stream: No such file or directory {"exception":"[object] (ErrorException(code: 0): copy(C:\\laragon\\www\\vintagely-project\\config/app.php): Failed to open stream: No such file or directory at C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Foundation/Console/ConfigPublishCommand.php:81)
+[stacktrace]
+#0 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(2, 'copy(C://laragon...', 'C://laragon//www//...', 81)
+#1 [internal function]: Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(2, 'copy(C://laragon...', 'C://laragon//www//...', 81)
+#2 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Foundation/Console/ConfigPublishCommand.php(81): copy('C://laragon//www//...', 'C://laragon//www//...')
+#3 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Foundation/Console/ConfigPublishCommand.php(43): Illuminate/Foundation/Console/ConfigPublishCommand->publish('app', 'C://laragon//www//...', 'C://laragon//www//...')
+#4 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Foundation/Console/ConfigPublishCommand->handle()
+#5 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#6 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#7 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#8 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#9 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#10 C:/laragon/www/vintagely-project/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#11 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#12 C:/laragon/www/vintagely-project/vendor/symfony/console/Application.php(1127): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#13 C:/laragon/www/vintagely-project/vendor/symfony/console/Application.php(357): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Foundation/Console/ConfigPublishCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#14 C:/laragon/www/vintagely-project/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/laragon/www/vintagely-project/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/laragon/www/vintagely-project/artisan(11): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#18 {main}
+"} 
