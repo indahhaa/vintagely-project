@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(29, 78, 216, 0.2), 0 0 0 1px rgba(250, 204, 21, 0.55);
+}
+.btn-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-hover:hover {
+  transform: translateY(-1px);
+}
+.gold-glow:hover {
+  box-shadow: 0 8px 20px -6px rgba(250, 204, 21, 0.6);
+}
+@media print {
+  .no-print { display: none !important; }
+}
+
+.dark .bg-white {
+    background-color: rgb(15 23 42); /* slate-900 */
+    color: rgb(241 245 249); /* slate-100 */
+}
+
+.dark .bg-slate-50 {
+    background-color: rgb(30 41 59); /* slate-800 */
+}
+
+.dark .bg-slate-100 {
+    background-color: rgb(51 65 85); /* slate-700 */
+}
+
+.dark .border-slate-200,
+.dark .border-slate-300 {
+    border-color: rgb(51 65 85); /* slate-700 */
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+    color: rgb(241 245 249); /* slate-100 */
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+    color: rgb(203 213 225); /* slate-300 */
+}
+
+.dark .text-slate-500 {
+    color: rgb(148 163 184); /* slate-400 */
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    background-color: rgb(30 41 59); /* slate-800 */
+    border-color: rgb(71 85 105); /* slate-600 */
+    color: rgb(241 245 249); /* slate-100 */
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: rgb(148 163 184); /* slate-400 */
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
