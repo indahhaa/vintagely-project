@@ -60,18 +60,62 @@ class ItemController extends Controller
         return redirect()->route('inventory.index')->with('success', "Item {$data['sku']} berhasil disimpan.");
     }
 
+    public function update(Request $request, Item $item)
+    {
+        if ($item->status === 'Terjual') {
+            return back()->with('error', "Item {$item->sku} sudah terjual dan tidak dapat diedit.");
+        }
+
+        $data = $request->validate([
+            'name' => 'required|string|max:150',
+            'category' => 'required|string|max:60',
+            'size' => 'required|string|max:20',
+            'color' => 'nullable|string|max:40',
+            'grade' => 'required|string|max:20',
+            'defect_notes' => 'nullable|string|max:255',
+            'target_price' => 'required|integer|min:1000',
+            'publish_state' => 'required|in:draft,active',
+        ]);
+
+        DB::transaction(function () use ($item, $data) {
+            $oldState = $item->publish_state;
+            $item->update($data);
+
+            // Hitung ulang HPP bal jika status publish berubah
+            if ($oldState !== $data['publish_state']) {
+                $this->recalculateBaleHpp($item->bale);
+            }
+        });
+
+        return redirect()->route('inventory.index')->with('success', "Item {$item->sku} berhasil diperbarui.");
+    }
+
+    public function destroy(Item $item)
+    {
+        if ($item->status === 'Terjual') {
+            return back()->with('error', "Item {$item->sku} sudah terjual. Batalkan transaksi di Kasir terlebih dahulu untuk menghapus.");
+        }
+
+        DB::transaction(function () use ($item) {
+            $bale = $item->bale;
+            $wasActive = $item->publish_state === 'active';
+            $item->delete();
+
+            if ($wasActive && $bale) {
+                $this->recalculateBaleHpp($bale);
+            }
+        });
+
+        return redirect()->route('inventory.index')->with('success', "Item {$item->sku} berhasil dihapus.");
+    }
+
     public function publishDrafts()
     {
         DB::transaction(function () {
             Item::where('publish_state', 'draft')->update(['publish_state' => 'active']);
 
             Bale::all()->each(function (Bale $bale) {
-                $activeCount = $bale->items()->where('publish_state', 'active')->count();
-                if ($activeCount > 0) {
-                    $newHpp = (int) round(($bale->modal_cost + $bale->extra_cost) / $activeCount);
-                    $bale->update(['hpp_per_pcs' => $newHpp]);
-                    $bale->items()->where('publish_state', 'active')->where('status', '!=', 'Terjual')->update(['cost_price' => $newHpp]);
-                }
+                $this->recalculateBaleHpp($bale);
             });
         });
 
@@ -92,5 +136,18 @@ class ItemController extends Controller
             $item->update(['status' => 'Rugi/Cacat']);
         }
         return back()->with('success', "{$item->sku} ditandai Rugi/Cacat.");
+    }
+
+    private function recalculateBaleHpp(Bale $bale): void
+    {
+        $activeCount = $bale->items()->where('publish_state', 'active')->count();
+        if ($activeCount > 0) {
+            $newHpp = (int) round(($bale->modal_cost + $bale->extra_cost) / $activeCount);
+            $bale->update(['hpp_per_pcs' => $newHpp]);
+            $bale->items()
+                ->where('publish_state', 'active')
+                ->where('status', '!=', 'Terjual')
+                ->update(['cost_price' => $newHpp]);
+        }
     }
 }

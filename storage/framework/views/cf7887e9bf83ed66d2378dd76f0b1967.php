@@ -215,7 +215,7 @@
 
     <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-bold text-base">Biaya OpEx Terbaru</h2>
+        <h2 class="font-bold text-base">Biaya Operasional Terbaru</h2>
         <?php if(Route::has('expenses.index')): ?>
           <a href="<?php echo e(route('expenses.index')); ?>" class="text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline">Lihat Semua</a>
         <?php endif; ?>

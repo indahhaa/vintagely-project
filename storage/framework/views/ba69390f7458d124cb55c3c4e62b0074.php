@@ -67,8 +67,8 @@
             ],
             [
               'label' => 'Inventaris Item',
-              'route' => 'items.index',
-              'pattern' => 'items.*',
+              'route' => 'inventory.index',
+              'pattern' => 'inventory.*',
               'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />'
             ],
             [
@@ -127,8 +127,6 @@
         </div>
         <form action="<?php echo e(route('logout')); ?>" method="POST">
           <?php echo csrf_field(); ?>
-          <form action="<?php echo e(route('logout')); ?>" method="POST">
-          <?php echo csrf_field(); ?>
           <button type="submit"
                   class="btn-logout w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   onmouseover="this.style.backgroundColor = document.documentElement.classList.contains('dark') ? 'rgba(159, 18, 57, 0.25)' : '#ffe4e6'; this.style.color = document.documentElement.classList.contains('dark') ? '#fb7185' : '#e11d48';"
@@ -139,6 +137,7 @@
             <span>Keluar Akun</span>
           </button>
         </form>
+      </div>
     </aside>
 
     <!-- Konten Utama -->
@@ -146,7 +145,7 @@
 
       <!-- Topbar -->
       <header class="sticky top-0 z-30 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-  
+
       <!-- Kiri: Tombol Menu (Mobile) + Judul Halaman -->
       <div class="flex items-center gap-3 min-w-0">
         <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Buka menu">

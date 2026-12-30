@@ -30,9 +30,13 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/inventory/publish-drafts', [ItemController::class, 'publishDrafts'])->name('inventory.publish');
     Route::patch('/inventory/{item}/toggle-booked', [ItemController::class, 'toggleBooked'])->name('inventory.book');
     Route::patch('/inventory/{item}/mark-defect', [ItemController::class, 'markDefect'])->name('inventory.defect');
+    Route::patch('/inventory/{item}', [ItemController::class, 'update'])->name('inventory.update');
+    Route::delete('/inventory/{item}', [ItemController::class, 'destroy'])->name('inventory.destroy');
 
     Route::get('/bales', [BaleController::class, 'index'])->name('bales.index');
     Route::post('/bales', [BaleController::class, 'store'])->name('bales.store');
+    Route::patch('/bales/{bale}', [BaleController::class, 'update'])->name('bales.update');
+    Route::delete('/bales/{bale}', [BaleController::class, 'destroy'])->name('bales.destroy');
 
     Route::get('/pos', [PosController::class, 'index'])->name('pos.index');
     Route::post('/pos', [PosController::class, 'store'])->name('pos.store');
