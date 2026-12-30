@@ -3,376 +3,581 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vintagely — Manajemen Stok Satuan, POS & Keuangan Thrifting</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Vintagely — Manajemen Toko Thrift, Bal & POS Modern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <?php echo app('Illuminate\Foundation\Vite')(['resources/css/app.css', 'resources/js/app.js']); ?>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden" style="font-family: 'Plus Jakarta Sans', sans-serif;">
 
-  <!-- Navbar -->
-  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="<?php echo e(route('home')); ?>" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-yellow-300 font-extrabold shadow">V</div>
-        <span class="font-extrabold text-xl text-blue-700">Vintage<span class="text-amber-500">ly</span></span>
+  <!-- STICKY NAVBAR -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="<?php echo e(route('home')); ?>" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-white text-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+          V
+        </div>
+        <span class="text-xl font-extrabold tracking-tight text-white">Vintagely</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#fitur" class="hover:text-blue-700 transition">Fitur Utama</a>
-        <a href="#cara-kerja" class="hover:text-blue-700 transition">Cara Kerja</a>
-        <a href="#harga" class="hover:text-blue-700 transition">Paket</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-blue-100">
+        <a href="#fitur" class="hover:text-white transition-colors">Fitur</a>
+        <a href="#toolbox" class="hover:text-white transition-colors">Preview App</a>
+        <a href="#alur" class="hover:text-white transition-colors">Alur Kerja</a>
+        <a href="#channel" class="hover:text-white transition-colors">Channel</a>
+        <a href="#peran" class="hover:text-white transition-colors">Solusi</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-3">
         <?php if(auth()->guard()->check()): ?>
-          <a href="<?php echo e(route('dashboard')); ?>" class="btn-hover gold-glow px-4 py-2 rounded-xl text-sm font-bold bg-yellow-400 text-slate-900 hover:bg-yellow-300">Buka Dashboard</a>
+          <a href="<?php echo e(route('dashboard')); ?>" class="btn-interactive px-5 py-2.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 text-sm font-bold shadow-lg">
+            Buka Dashboard
+          </a>
         <?php else: ?>
-          <a href="<?php echo e(route('login')); ?>" class="btn-hover px-4 py-2 rounded-xl text-sm font-semibold text-blue-700 hover:bg-blue-50">Masuk</a>
-          <a href="<?php echo e(route('register')); ?>" class="btn-hover gold-glow px-4 py-2 rounded-xl text-sm font-bold bg-yellow-400 text-slate-900 hover:bg-yellow-300 shadow-sm">Daftar Gratis</a>
+          <a href="<?php echo e(route('login')); ?>" class="btn-interactive px-4 py-2 rounded-xl text-sm font-semibold text-white/95 hover:text-white hover:bg-white/15">
+            Masuk
+          </a>
+          <a href="<?php echo e(route('register')); ?>" class="btn-interactive px-5 py-2.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 text-sm font-bold shadow-lg">
+            Mulai Gratis
+          </a>
         <?php endif; ?>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-br from-blue-700 via-blue-800 to-slate-900 text-white py-16 sm:py-24 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-yellow-300 border border-white/20">
-          <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
-          Platform Manajemen Thrifting & Preloved
-        </span>
-        <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.12] tracking-tight">
-          Tahu Persis <span class="text-yellow-300">Stok, Modal</span> &amp; Laba Bersih Bisnis Thrift Kamu.
+  <!-- HERO SECTION -->
+  <div class="hero-bg text-white relative">
+    <section class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 lg:pt-40 lg:pb-24 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-6 space-y-6">
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] tracking-tight">
+          Kelola Bal, Item Unik &amp; POS Lebih Rapi tanpa Pusing
         </h1>
-        <p class="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Satukan katalog stok satuan (one-of-one), kasir ringkas lintas saluran (Instagram, TikTok Shop, Marketplace, Bazar), dan laporan laba-rugi real-time sampai level bal.
+
+        <p class="text-base sm:text-lg text-blue-100 leading-relaxed max-w-xl">
+          Ukur modal HPP per potong otomatis, pantau status barang dari Draft hingga Terjual, dan rekap omzet toko thrift dalam satu tempat yang saling terhubung.
         </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="<?php echo e(route('register')); ?>" class="btn-hover gold-glow px-6 py-3.5 rounded-xl font-bold bg-yellow-400 text-slate-900 hover:bg-yellow-300 shadow-lg">Mulai Gratis Sekarang</a>
-          <a href="#fitur" class="btn-hover px-6 py-3.5 rounded-xl font-semibold bg-white/10 border border-white/25 hover:bg-white/20">Lihat Fitur</a>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="<?php echo e(route('register')); ?>" class="btn-interactive px-7 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-bold text-sm shadow-xl">
+            Mulai Gratis Sekarang
+          </a>
+          <a href="#toolbox" class="btn-interactive inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-sm font-semibold backdrop-blur-sm">
+            Coba Preview Interaktif
+          </a>
         </div>
-        <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs text-blue-200">
-          <span>&#10003; Anti-overselling item unik</span>
-          <span>&#10003; Hitung otomatis biaya admin</span>
-          <span>&#10003; Auto-arsip bal habis</span>
+      </div>
+
+      <!-- Right Floating Dashboard Mockup -->
+      <div class="lg:col-span-6">
+        <div class="animate-float relative bg-white/15 backdrop-blur-lg border border-white/25 rounded-[2rem] p-4 shadow-2xl">
+          <div class="bg-white text-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-400">vintagely.app / dashboard</span>
+              <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Live</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-100 hover:-translate-y-1 hover:shadow-md transition-all cursor-default">
+                  <div class="text-[11px] font-semibold text-blue-600">Bal Aktif</div>
+                  <div class="text-xl font-extrabold text-slate-900 mt-1">4 Bal</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-100 hover:-translate-y-1 hover:shadow-md transition-all cursor-default">
+                  <div class="text-[11px] font-semibold text-emerald-600">Terjual</div>
+                  <div class="text-xl font-extrabold text-slate-900 mt-1">86 Pcs</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-100 hover:-translate-y-1 hover:shadow-md transition-all cursor-default">
+                  <div class="text-[11px] font-semibold text-indigo-600">Laba Bersih</div>
+                  <div class="text-xl font-extrabold text-slate-900 mt-1">4,2 Jt</div>
+                </div>
+              </div>
+
+              <!-- Interactive Chart Bars -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-slate-700">Omzet Penjualan Mingguan</span>
+                  <span id="chartValue" class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Arahkan kursor</span>
+                </div>
+                <div class="flex items-end gap-2.5 h-24">
+                  <div onmouseenter="setChart('Senin: Rp 420rb')" onmouseleave="setChart('Arahkan kursor')" class="flex-1 bg-blue-200 hover:bg-blue-500 transition-all duration-300 rounded-t-lg h-[42%] hover:h-[58%] cursor-pointer"></div>
+                  <div onmouseenter="setChart('Selasa: Rp 640rb')" onmouseleave="setChart('Arahkan kursor')" class="flex-1 bg-blue-300 hover:bg-blue-600 transition-all duration-300 rounded-t-lg h-[64%] hover:h-[78%] cursor-pointer"></div>
+                  <div onmouseenter="setChart('Rabu: Rp 500rb')" onmouseleave="setChart('Arahkan kursor')" class="flex-1 bg-cyan-300 hover:bg-cyan-500 transition-all duration-300 rounded-t-lg h-[50%] hover:h-[66%] cursor-pointer"></div>
+                  <div onmouseenter="setChart('Kamis: Rp 820rb')" onmouseleave="setChart('Arahkan kursor')" class="flex-1 bg-blue-500 hover:bg-indigo-600 transition-all duration-300 rounded-t-lg h-[82%] hover:h-[96%] cursor-pointer"></div>
+                  <div onmouseenter="setChart('Jumat: Rp 720rb')" onmouseleave="setChart('Arahkan kursor')" class="flex-1 bg-indigo-400 hover:bg-indigo-600 transition-all duration-300 rounded-t-lg h-[72%] hover:h-[88%] cursor-pointer"></div>
+                  <div onmouseenter="setChart('Sabtu: Rp 950rb')" onmouseleave="setChart('Arahkan kursor')" class="flex-1 bg-emerald-400 hover:bg-emerald-500 transition-all duration-300 rounded-t-lg h-[92%] hover:h-full cursor-pointer"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-100 hover:border-blue-300 hover:bg-blue-50/40 transition text-xs bg-white cursor-default">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span class="font-mono font-bold text-blue-600">VTG-BL01-004</span>
+                  <span class="font-semibold text-slate-800 hidden sm:inline">Adidas Trefoil Crewneck</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Terjual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seamless Bottom Wave -->
+    <div class="wave-divider">
+      <svg class="block" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,64 C320,130 640,0 960,55 C1200,96 1350,25 1440,52 L1440,120 L0,120 Z" fill="#ffffff"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SECTION 2: 3 FLOATING CARDS + ORGANIC BLOB -->
+  <section id="fitur" class="relative z-[3] py-20 lg:py-28 overflow-hidden bg-white">
+    <div class="hidden lg:block pointer-events-none absolute -right-16 top-16 w-[520px] h-[520px] blob-flow animate-morph opacity-90 -z-0"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 space-y-6 reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+          Bagaimana Vintagely membantu tokomu berkembang
+        </h2>
+        <p class="text-slate-600 leading-relaxed">
+          Tidak ada lagi catatan stok tercecer di buku atau spreadsheet. Setiap pergerakan item dari satu bal hingga terjual di POS saling terhubung otomatis.
+        </p>
+
+        <div class="pt-4">
+          <div class="card-interactive rounded-2xl p-7 max-w-sm">
+            <div class="icon-box w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-2">HPP &amp; Bal Otomatis</h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">
+              Catat modal bal dan estimasi isi. Sistem otomatis menghitung HPP per potong serta mengunci bal agar tidak terhapus sembarangan.
+            </p>
+            <a href="#alur" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:gap-2.5 transition-all">
+              Pelajari alurnya <span>&rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Preview Dashboard Card -->
-      <div class="lg:col-span-5">
-        <div class="card-hover bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-100">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Preview Laba Bersih</p>
-              <p class="text-3xl font-extrabold text-blue-700 mt-0.5">Rp 3.420.000</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">+28,4%</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
-              <div class="text-slate-500">Omset Bersih</div>
-              <div class="font-bold text-blue-800 text-sm mt-0.5">Rp 6.850.000</div>
-            </div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
-              <div class="text-slate-500">HPP Terjual</div>
-              <div class="font-bold text-amber-700 text-sm mt-0.5">Rp 2.150.000</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-slate-500">Biaya Admin</div>
-              <div class="font-bold text-slate-700 text-sm mt-0.5">-Rp 380.000</div>
-            </div>
-            <div class="p-3 rounded-xl bg-rose-50 border border-rose-100">
-              <div class="text-slate-500">OpEx &amp; Cacat</div>
-              <div class="font-bold text-rose-600 text-sm mt-0.5">-Rp 900.000</div>
-            </div>
-          </div>
-
-          <!-- Mini Bar Preview -->
-          <div class="mt-5 pt-4 border-t border-slate-100">
-            <div class="flex justify-between text-[11px] text-slate-500 mb-2">
-              <span class="font-semibold">Performa Saluran</span>
-              <span>Bulan Ini</span>
-            </div>
-            <div class="space-y-2 text-xs">
-              <div>
-                <div class="flex justify-between mb-1"><span>Instagram</span><span class="font-bold text-blue-700">42%</span></div>
-                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-blue-700 rounded-full" style="width: 42%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1"><span>TikTok Shop</span><span class="font-bold text-amber-600">33%</span></div>
-                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full" style="width: 33%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1"><span>Offline / Bazar</span><span class="font-bold text-slate-700">25%</span></div>
-                <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-slate-500 rounded-full" style="width: 25%"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fitur Utama -->
-  <section id="fitur" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <p class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">Fitur Lengkap</p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Dirancang Khusus untuk Ritme Toko Thrift</h2>
-      <p class="text-slate-600 mt-3">Bukan aplikasi kasir umum — semua alur dari bongkar bal sampai laba bersih langsung nyambung.</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <?php
-        $features = [
-          [
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />',
-            'title' => 'Manajemen Bal & Auto-Arsip',
-            'desc' => 'Catat modal bal, biaya tambahan, dan estimasi isi. HPP/pcs dihitung otomatis dan bal otomatis diarsipkan saat seluruh item habis terjual.'
-          ],
-          [
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />',
-            'title' => 'Inventaris One-of-One & Draft',
-            'desc' => 'SKU otomatis per bal, grade A/B/C, catatan minus, dan fitur simpan draft sebelum katalog siap dipublish serentak.'
-          ],
-          [
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />',
-            'title' => 'Kasir POS Anti-Overselling',
-            'desc' => 'Dilengkapi transaksi database dan row locking agar satu item unik tidak mungkin terjual dua kali di saluran berbeda.'
-          ],
-          [
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />',
-            'title' => 'Potongan Admin Lintas Saluran',
-            'desc' => 'Atur persentase dan biaya tetap berbeda untuk Instagram, TikTok Shop, Marketplace, hingga bazar offline.'
-          ],
-          [
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25 15 8.25m0 6-6-6M19.5 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-12a1.5 1.5 0 0 1-1.5-1.5v-15a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5Z" />',
-            'title' => 'Pencatatan Biaya OpEx',
-            'desc' => 'Catat biaya laundry, packing, iklan, sewa lapak, dan ongkir agar angka laba bersih benar-benar realistis.'
-          ],
-          [
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />',
-            'title' => 'Laporan Laba-Rugi & Ekspor CSV',
-            'desc' => 'Pantau performa omset, HPP, rugi barang cacat, dan laba bersih dengan fitur cetak/PDF serta unduh CSV kapan saja.'
-          ],
-        ];
-      ?>
-      <?php $__currentLoopData = $features; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $f): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-        <div class="card-hover p-6 rounded-2xl bg-white border border-slate-200">
-          <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4 shrink-0" style="background-color: #eff6ff; color: #2563eb;">
-            <svg width="22" height="22" class="w-[22px] h-[22px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <?php echo $f['icon']; ?>
-
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-7 lg:pl-8 lg:pt-8">
+        <div class="card-interactive rounded-2xl p-7 reveal">
+          <div class="icon-box w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
             </svg>
           </div>
-          <h3 class="font-bold text-lg text-slate-900"><?php echo e($f['title']); ?></h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed"><?php echo e($f['desc']); ?></p>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Inventaris Item Unik</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">
+            Setiap potong baju punya SKU sendiri, grade A/B/C, catatan minus, dan status jelas: Draft, Tersedia, Booked, atau Cacat.
+          </p>
+          <a href="#toolbox" class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 hover:gap-2.5 transition-all">
+            Lihat preview <span>&rarr;</span>
+          </a>
         </div>
-      <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+
+        <div class="card-interactive rounded-2xl p-7 sm:mt-16 reveal">
+          <div class="icon-box w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">POS &amp; Laporan Laba</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">
+            Sekali catat transaksi di POS, status item otomatis berubah jadi Terjual, terkunci aman, dan laba bersih langsung masuk laporan.
+          </p>
+          <a href="#peran" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:gap-2.5 transition-all">
+            Cek manfaatnya <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Alur Kerja -->
-  <section id="cara-kerja" class="py-16 sm:py-20 bg-slate-50/70 border-y border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Cara Kerja</p>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Tiga Langkah Rapi Setiap Bongkar Bal</h2>
-      </div>
+  <!-- SECTION 3: INTERACTIVE TOOLBOX TABS -->
+  <section id="toolbox" class="relative z-[3] py-16 lg:py-24 max-w-7xl mx-auto px-6 bg-white">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Interactive Preview Card -->
+      <div class="lg:col-span-6 reveal">
+        <div class="p-1.5 rounded-3xl bg-gradient-to-tr from-blue-100 via-cyan-100 to-indigo-100 shadow-xl">
+          <div class="bg-white rounded-[1.35rem] p-6 space-y-5">
+            <!-- Tab Buttons -->
+            <div class="flex gap-2 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+              <button type="button" onclick="switchTab('inventaris', this)" class="toolbox-tab flex-1 py-2 rounded-lg bg-white text-blue-600 shadow-sm transition cursor-pointer">
+                Inventaris
+              </button>
+              <button type="button" onclick="switchTab('bal', this)" class="toolbox-tab flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                HPP Bal
+              </button>
+              <button type="button" onclick="switchTab('pos', this)" class="toolbox-tab flex-1 py-2 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                POS Kasir
+              </button>
+            </div>
 
-      <?php
-        $steps = [
-          [
-            'watermark' => '01',
-            'title' => 'Catat Bal Pembelian',
-            'desc' => 'Masukkan kode bal, modal, biaya tambahan, dan estimasi jumlah pcs untuk mendapatkan HPP awal per item.',
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />',
-          ],
-          [
-            'watermark' => '02',
-            'title' => 'Input Item & Publish',
-            'desc' => 'Simpan item sebagai draft selama proses sortir & foto, lalu publish sekaligus agar HPP realisasi otomatis akurat.',
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />',
-          ],
-          [
-            'watermark' => '03',
-            'title' => 'Jual via POS & Cek Laba',
-            'desc' => 'Catat penjualan di kasir ringkas, pilih saluran, dan lihat laba bersih langsung terhitung di dashboard.',
-            'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />',
-          ],
-        ];
-      ?>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <?php $__currentLoopData = $steps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-          <div class="step-card p-6 sm:p-7 rounded-2xl bg-white border border-slate-200">
-            <!-- Watermark angka besar di pojok kanan atas -->
-            <span class="step-watermark"><?php echo e($s['watermark']); ?></span>
-
-            <!-- Ikon saja (lingkaran angka kiri sudah dihapus) -->
-            <div style="position: relative; z-index: 1; display: flex; align-items: center; margin-bottom: 20px;">
-              <div style="width: 44px; height: 44px; border-radius: 12px; background-color: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <?php echo $s['icon']; ?>
-
-                </svg>
+            <!-- Tab Content: Inventaris -->
+            <div id="tab-inventaris" class="toolbox-content space-y-3 text-xs">
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 transition">
+                <div>
+                  <div class="font-bold text-slate-800">Russell Athletic Hoodie</div>
+                  <div class="text-slate-500 mt-0.5">Hoodie • L • Cream • Grade B</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">Booked</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 transition">
+                <div>
+                  <div class="font-bold text-slate-800">Carhartt Pocket Tee</div>
+                  <div class="text-slate-500 mt-0.5">Kaos • XL • Navy • Grade A</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 font-bold">Tersedia</span>
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 transition">
+                <div>
+                  <div class="font-bold text-slate-800">Nike Windbreaker Vintage</div>
+                  <div class="text-slate-500 mt-0.5">Jaket • L • Hijau • Grade A</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold">Terjual</span>
               </div>
             </div>
 
-            <!-- Judul & Deskripsi -->
-            <h3 class="font-bold text-lg text-slate-900" style="position: relative; z-index: 1;"><?php echo e($s['title']); ?></h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed" style="position: relative; z-index: 1;"><?php echo e($s['desc']); ?></p>
-          </div>
-        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-      </div>
-    </div>
-  </section>
-
-  <!-- Paket Harga -->
-  <section id="harga" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <p class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">Paket Sederhana</p>
-      <h2 class="text-3xl font-extrabold text-slate-900">Mulai Gratis, Tumbuh Sesuai Kebutuhan</h2>
-    </div>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="card-hover p-7 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase text-slate-500">Starter</span>
-          <h3 class="text-2xl font-extrabold mt-1">Gratis</h3>
-          <p class="text-sm text-slate-600 mt-1">Cocok untuk toko thrift yang baru merintis.</p>
-          <ul class="space-y-2.5 text-sm text-slate-700 mt-6">
-            <li>&#10003; 1 Toko &amp; 1 Akun Owner</li>
-            <li>&#10003; Manajemen Bal &amp; Inventaris</li>
-            <li>&#10003; Kasir POS Anti-Overselling</li>
-            <li>&#10003; Dashboard Laba-Rugi Dasar</li>
-          </ul>
-        </div>
-        <a href="<?php echo e(route('register')); ?>" class="btn-hover mt-8 block text-center py-2.5 rounded-xl font-bold border border-blue-700 text-blue-700 hover:bg-blue-50">Pilih Gratis</a>
-      </div>
-
-      <div class="card-hover p-7 rounded-2xl bg-gradient-to-br from-blue-700 to-blue-900 text-white flex flex-col justify-between shadow-xl">
-        <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-yellow-400 text-slate-900">Rekomendasi</span>
-          <h3 class="text-2xl font-extrabold mt-2">Pro Studio</h3>
-          <p class="text-sm text-blue-100 mt-1">Untuk bisnis thrift aktif di banyak saluran.</p>
-          <ul class="space-y-2.5 text-sm text-blue-50 mt-6">
-            <li>&#10003; Semua fitur Starter</li>
-            <li>&#10003; Multi-peran (Owner &amp; Admin)</li>
-            <li>&#10003; Ekspor Laporan CSV &amp; Cetak PDF</li>
-            <li>&#10003; Pengaturan Tarif Admin Fleksibel</li>
-          </ul>
-        </div>
-        <a href="<?php echo e(route('register')); ?>" class="btn-hover gold-glow mt-8 block text-center py-2.5 rounded-xl font-bold bg-yellow-400 text-slate-900 hover:bg-yellow-300">Coba Sekarang</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Bawah -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-    <div class="rounded-3xl bg-gradient-to-r from-blue-700 to-slate-900 text-white p-8 sm:p-12 text-center">
-      <h2 class="text-2xl sm:text-3xl font-extrabold">Siap Rapikan Pembukuan Toko Thrift Kamu?</h2>
-      <p class="text-blue-100 mt-2 max-w-xl mx-auto text-sm sm:text-base">Daftar dalam 1 menit atau masuk menggunakan akun demo untuk langsung mencoba dashboard.</p>
-      <div class="flex flex-wrap justify-center gap-3 mt-6">
-        <a href="<?php echo e(route('register')); ?>" class="btn-hover gold-glow px-6 py-3 rounded-xl font-bold bg-yellow-400 text-slate-900 hover:bg-yellow-300">Daftar Gratis</a>
-        <a href="<?php echo e(route('login')); ?>" class="btn-hover px-6 py-3 rounded-xl font-semibold bg-white/10 border border-white/25 hover:bg-white/20">Masuk ke Dashboard</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="vintagely-footer relative overflow-hidden bg-white border-t border-slate-200/80 pt-14 pb-8">
-    <!-- Latar Belakang Ilustrasi Low-Poly / Geometris Halus -->
-    <svg class="footer-bg-art" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <polygon points="0,190 220,70 460,150 740,55 1020,165 1280,85 1440,145 1440,240 0,240" fill="currentColor" fill-opacity="0.035"/>
-      <polygon points="220,70 360,180 460,150" fill="currentColor" fill-opacity="0.025"/>
-      <polygon points="0,190 180,140 220,70" fill="currentColor" fill-opacity="0.02"/>
-      <polygon points="740,55 620,175 880,190" fill="currentColor" fill-opacity="0.03"/>
-      <polygon points="740,55 880,190 1020,165" fill="currentColor" fill-opacity="0.02"/>
-      <polygon points="1280,85 1140,185 1440,145" fill="currentColor" fill-opacity="0.03"/>
-      <polygon points="140,180 152,148 164,180" fill="currentColor" fill-opacity="0.06"/>
-      <polygon points="580,165 594,128 608,165" fill="currentColor" fill-opacity="0.06"/>
-      <polygon points="940,195 950,168 960,195" fill="currentColor" fill-opacity="0.05"/>
-      <polygon points="1210,192 1226,152 1242,192" fill="currentColor" fill-opacity="0.06"/>
-    </svg>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-      <!-- Layout 3 Kolom PASTI Sejajar (Inline Grid) -->
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; align-items: start; padding-bottom: 2.5rem;">
-
-        <!-- Kolom Kiri: Navigasi -->
-        <div style="text-align: left;">
-          <h4 class="text-sm font-bold text-slate-900 mb-4">Navigasi</h4>
-          <ul class="space-y-2.5 text-sm text-slate-600" style="list-style: none; padding: 0; margin: 0;">
-            <li><a href="#fitur" class="underline underline-offset-4 decoration-slate-300 hover:text-blue-600">Fitur</a></li>
-            <li><a href="#cara-kerja" class="underline underline-offset-4 decoration-slate-300 hover:text-blue-600">Cara Kerja</a></li>
-            <li><a href="<?php echo e(route('login')); ?>" class="underline underline-offset-4 decoration-slate-300 hover:text-blue-600">Masuk Dashboard</a></li>
-            <li><a href="<?php echo e(route('register')); ?>" class="underline underline-offset-4 decoration-slate-300 hover:text-blue-600">Daftar Akun</a></li>
-          </ul>
-        </div>
-
-        <!-- Kolom Tengah: Kontak -->
-        <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <h4 class="text-sm font-bold text-slate-900 mb-4">Kontak</h4>
-          <div class="text-sm text-slate-600 space-y-1">
-            <p style="margin: 0;">halo@vintagely.id</p>
-            <p style="margin: 0;">Yogyakarta, Indonesia</p>
-          </div>
-
-          <div style="margin-top: 1rem;">
-            <a href="mailto:halo@vintagely.id" style="display: inline-flex; align-items: center; justify-content: center; padding: 0.5rem 1.5rem; border-radius: 9999px; border: 1px solid #cbd5e1; font-size: 0.875rem; font-weight: 500; color: #0f172a; text-decoration: none;">
-              Hubungi Kami
-            </a>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem; color: #1e293b;">
-            <a href="#" aria-label="Instagram Vintagely" style="color: inherit;">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <a href="#" aria-label="TikTok Vintagely" style="color: inherit;">
-              <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Kolom Kanan: Logo Vintagely -->
-        <div style="display: flex; justify-content: flex-end; align-items: center; padding-top: 1.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.875rem;">
-            <div style="width: 44px; height: 44px; border-radius: 1rem; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.25);">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 6L10.3 18.5C10.95 19.9 13.05 19.9 13.7 18.5L19.5 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="12" cy="6.5" r="1.5" fill="#fde047"/>
-              </svg>
+            <!-- Tab Content: HPP Bal -->
+            <div id="tab-bal" class="toolbox-content hidden space-y-3 text-xs">
+              <div class="p-4 rounded-xl bg-blue-50 border border-blue-100 space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono font-bold text-blue-700">BL-01 • Crewneck Mix Korea</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Aktif</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                  <div class="bg-white rounded-lg p-2"><div class="text-slate-400">Modal</div><div class="font-bold text-slate-800">Rp 2,25 Jt</div></div>
+                  <div class="bg-white rounded-lg p-2"><div class="text-slate-400">Estimasi</div><div class="font-bold text-slate-800">50 Pcs</div></div>
+                  <div class="bg-white rounded-lg p-2"><div class="text-slate-400">HPP/Pcs</div><div class="font-bold text-blue-600">Rp 45.000</div></div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 text-slate-600">
+                Bal otomatis terkunci dari penghapusan selama masih ada item aktif di dalamnya.
+              </div>
             </div>
-            <span style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.025em; color: #0f172a; line-height: 1;">Vintagely</span>
+
+            <!-- Tab Content: POS -->
+            <div id="tab-pos" class="toolbox-content hidden space-y-3 text-xs">
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 space-y-2.5">
+                <div class="flex justify-between font-bold text-slate-800">
+                  <span>Adidas Trefoil Crewneck</span>
+                  <span class="text-emerald-700">Rp 145.000</span>
+                </div>
+                <div class="flex justify-between text-slate-500">
+                  <span>Channel: Shopee</span>
+                  <span>HPP: Rp 45.000</span>
+                </div>
+                <div class="pt-2 border-t border-emerald-200/70 flex justify-between font-extrabold text-emerald-800">
+                  <span>Estimasi Laba Bersih</span>
+                  <span>+Rp 100.000</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 text-slate-600">
+                Begitu disimpan, status item di Inventaris otomatis berubah menjadi <strong>Terjual</strong>.
+              </div>
+            </div>
           </div>
         </div>
-
       </div>
 
-      <!-- Garis Pemisah Tipis & Copyright -->
-      <div class="h-px bg-slate-200/70 mb-6 footer-divider"></div>
-      <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-        <span>&copy; <?php echo e(date('Y')); ?> Vintagely</span>
-        <span>Smart Thrift Management</span>
+      <!-- Right Features List -->
+      <div class="lg:col-span-6 space-y-6 reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+          Klik tab di samping untuk lihat cara kerjanya
+        </h2>
+        <div class="space-y-4">
+          <div class="flex gap-4 p-4 rounded-2xl border border-transparent hover:border-blue-100 hover:bg-blue-50/40 transition">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-sm">01</div>
+            <div>
+              <h3 class="font-bold text-slate-900">Katalog Draft &rarr; Publish</h3>
+              <p class="text-sm text-slate-500 mt-0.5">Simpan item hasil bongkar bal sebagai draft dulu, lalu publish serentak saat siap dijual.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-4 rounded-2xl border border-transparent hover:border-cyan-100 hover:bg-cyan-50/40 transition">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-extrabold text-sm">02</div>
+            <div>
+              <h3 class="font-bold text-slate-900">Proteksi Anti-Salah Hapus</h3>
+              <p class="text-sm text-slate-500 mt-0.5">Item yang sudah terjual otomatis terkunci, dan menu aksi titik tiga mencegah salah klik hapus.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 p-4 rounded-2xl border border-transparent hover:border-indigo-100 hover:bg-indigo-50/40 transition">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-sm">03</div>
+            <div>
+              <h3 class="font-bold text-slate-900">Export Laporan CSV</h3>
+              <p class="text-sm text-slate-500 mt-0.5">Unduh rekap penjualan, HPP, dan pengeluaran toko kapan saja untuk evaluasi bulanan.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- SECTION 4: FULL WAVE 3-STEP FLOW (AUTO-PLAY & ANIMATED BG) -->
+  <section id="alur" class="wave-section-bg text-white relative">
+    <!-- Top Wave -->
+    <div class="wave-divider">
+      <svg class="block" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1440,0 L1440,40 C1100,115 450,0 0,70 Z" fill="#ffffff"></path>
+      </svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Tiga Langkah yang Saling Terhubung</h2>
+        <p class="text-blue-100 text-sm sm:text-base">
+          Setiap langkah otomatis memperbarui data di tahap berikutnya tanpa input berulang.
+        </p>
+      </div>
+
+      <div id="flowStepsWrapper" class="grid md:grid-cols-3 gap-7 items-center">
+        <div onclick="setActiveStep(0)" class="flow-step is-active backdrop-blur-md rounded-2xl p-7 text-center cursor-pointer">
+          <div class="step-num w-12 h-12 mx-auto mb-4 rounded-2xl flex items-center justify-center font-extrabold text-lg">1</div>
+          <h3 class="font-bold text-lg mb-2">Input Bal</h3>
+          <p class="text-sm text-blue-50 leading-relaxed">Catat kode bal, harga beli, dan estimasi jumlah potong. HPP dasar langsung terbentuk.</p>
+          <div class="flow-progress"></div>
+        </div>
+
+        <div onclick="setActiveStep(1)" class="flow-step backdrop-blur-md rounded-2xl p-7 text-center cursor-pointer">
+          <div class="step-num w-12 h-12 mx-auto mb-4 rounded-2xl flex items-center justify-center font-extrabold text-lg">2</div>
+          <h3 class="font-bold text-lg mb-2">Kurasi Item</h3>
+          <p class="text-sm text-blue-50 leading-relaxed">Masukkan detail baju, grade, harga jual, dan tandai kondisi minus jika ada.</p>
+          <div class="flow-progress"></div>
+        </div>
+
+        <div onclick="setActiveStep(2)" class="flow-step backdrop-blur-md rounded-2xl p-7 text-center cursor-pointer">
+          <div class="step-num w-12 h-12 mx-auto mb-4 rounded-2xl flex items-center justify-center font-extrabold text-lg">3</div>
+          <h3 class="font-bold text-lg mb-2">Catat di POS</h3>
+          <p class="text-sm text-blue-50 leading-relaxed">Pilih channel, simpan transaksi, dan status item, arsip bal, serta laba otomatis update.</p>
+          <div class="flow-progress"></div>
+        </div>
+      </div>
+
+      <!-- Indikator Titik di Bawah -->
+      <div class="flex justify-center items-center gap-2.5 mt-10">
+        <button type="button" onclick="setActiveStep(0)" class="flow-dot h-2 w-7 rounded-full bg-emerald-400 transition-all duration-300 cursor-pointer" aria-label="Langkah 1"></button>
+        <button type="button" onclick="setActiveStep(1)" class="flow-dot h-2 w-2 rounded-full bg-white/40 transition-all duration-300 cursor-pointer" aria-label="Langkah 2"></button>
+        <button type="button" onclick="setActiveStep(2)" class="flow-dot h-2 w-2 rounded-full bg-white/40 transition-all duration-300 cursor-pointer" aria-label="Langkah 3"></button>
+      </div>
+    </div>
+
+    <!-- Bottom Wave -->
+    <div class="wave-divider">
+      <svg class="block" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,55 C380,125 1040,0 1440,60 L1440,120 L0,120 Z" fill="#ffffff"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE CHANNELS -->
+  <section id="channel" class="relative z-[3] py-20 lg:py-24 max-w-6xl mx-auto px-6 bg-white">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5 reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+          Satu tempat untuk semua channel jualanmu
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed">
+          Klik salah satu channel di bawah untuk melihat bagaimana Vintagely mencatat setiap transaksi masuk.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" onclick="selectChannel('shopee', this)" class="channel-pill active px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 transition-all cursor-pointer">
+            Shopee
+          </button>
+          <button type="button" onclick="selectChannel('tiktok', this)" class="channel-pill px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-300 transition-all cursor-pointer">
+            TikTok Shop
+          </button>
+          <button type="button" onclick="selectChannel('ig', this)" class="channel-pill px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-300 transition-all cursor-pointer">
+            Instagram
+          </button>
+          <button type="button" onclick="selectChannel('offline', this)" class="channel-pill px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-300 transition-all cursor-pointer">
+            Offline
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 reveal">
+        <div class="rounded-3xl p-8 bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-blue-900/30">
+          <div class="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-2">Channel Terpilih</div>
+          <h3 id="ch-title" class="text-2xl font-extrabold mb-3">Shopee</h3>
+          <p id="ch-desc" class="text-sm text-blue-100 leading-relaxed mb-5">
+            Catat pesanan masuk dari Shopee di menu POS. Stok item otomatis terkunci menjadi Terjual dan potongan biaya admin channel bisa ikut dipantau di Pengaturan.
+          </p>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span id="ch-badge">Sinkron ke Laporan Laba &amp; CSV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: TWO ROLE CARDS -->
+  <section id="peran" class="relative z-[3] py-12 pb-20 max-w-5xl mx-auto px-6 bg-white">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-slate-900 mb-10 reveal">
+      Dirancang untuk Owner &amp; Tim Operasional
+    </h2>
+    <div class="grid md:grid-cols-2 gap-7">
+      <div class="reveal rounded-2xl p-8 text-white bg-gradient-to-br from-emerald-400 to-teal-500 shadow-xl transition-all duration-300 hover:-translate-y-2.5 hover:shadow-2xl hover:shadow-emerald-500/30 cursor-default">
+        <h3 class="text-xl font-extrabold mb-2">Untuk Owner Toko</h3>
+        <p class="text-sm text-emerald-50 leading-relaxed">
+          Pantau laba bersih, modal bal, pengeluaran toko, dan kelola pengaturan channel penjualan kapan saja dari satu layar.
+        </p>
+      </div>
+
+      <div class="reveal rounded-2xl p-8 text-white bg-gradient-to-br from-blue-500 to-indigo-600 shadow-xl transition-all duration-300 hover:-translate-y-2.5 hover:shadow-2xl hover:shadow-blue-500/30 cursor-default">
+        <h3 class="text-xl font-extrabold mb-2">Untuk Admin &amp; Kasir</h3>
+        <p class="text-sm text-blue-100 leading-relaxed">
+          Input item hasil bongkar bal lebih cepat, kelola status Booked/Cacat, dan catat transaksi POS tanpa ribet.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA & FOOTER -->
+  <div class="navy-footer-bg text-white relative">
+    <div class="wave-divider">
+      <svg class="block" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1440,0 L1440,45 C1060,115 400,10 0,68 Z" fill="#ffffff"></path>
+      </svg>
+    </div>
+
+    <section class="max-w-4xl mx-auto px-6 pt-16 pb-20 text-center space-y-5 reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">Siap Merapikan Toko Thrift Kamu?</h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto">
+        Buat akun toko sekarang dan mulai kelola bal, inventaris, serta POS dalam satu dashboard modern.
+      </p>
+      <div class="pt-4 flex flex-wrap justify-center gap-3.5">
+        <a href="<?php echo e(route('register')); ?>" class="btn-interactive px-8 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm shadow-xl">
+          Daftar Gratis Sekarang
+        </a>
+        <a href="<?php echo e(route('login')); ?>" class="btn-interactive px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm">
+          Sudah Punya Akun? Masuk
+        </a>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2 font-bold text-white">
+        <span class="w-6 h-6 rounded-md bg-blue-600 flex items-center justify-center text-xs">V</span>
+        Vintagely
+      </div>
+      <div>&copy; <?php echo e(date('Y')); ?> Vintagely. Hak cipta dilindungi.</div>
+    </footer>
+  </div>
 
   <script>
-    document.getElementById('footer-theme-toggle')?.addEventListener('click', function () {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    // Navbar blur on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 40);
     });
-  </script>
 
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Hero interactive chart label
+    function setChart(text) {
+      document.getElementById('chartValue').textContent = text;
+    }
+
+    // Toolbox interactive tabs
+    function switchTab(name, btn) {
+      document.querySelectorAll('.toolbox-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+
+      document.querySelectorAll('.toolbox-tab').forEach(t => {
+        t.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+        t.classList.add('text-slate-500');
+      });
+      btn.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+      btn.classList.remove('text-slate-500');
+    }
+
+    // Interactive channel info
+    const channelData = {
+      shopee: {
+        title: 'Shopee',
+        desc: 'Catat pesanan masuk dari Shopee di menu POS. Stok item otomatis terkunci menjadi Terjual dan potongan biaya admin channel bisa ikut dipantau di Pengaturan.',
+        badge: 'Sinkron ke Laporan Laba & CSV'
+      },
+      tiktok: {
+        title: 'TikTok Shop',
+        desc: 'Rekap hasil live atau keranjang kuning dari TikTok Shop dengan cepat. Setiap item unik yang terjual langsung terhitung ke progres bal terkait.',
+        badge: 'Auto-Update Progres Bal'
+      },
+      ig: {
+        title: 'Instagram',
+        desc: 'Ada yang DM atau komen "Keep"? Ubah status item ke Booked dulu supaya nggak kejual dua kali, lalu catat di POS saat sudah dibayar.',
+        badge: 'Status Booked → Terjual'
+      },
+      offline: {
+        title: 'Offline / Toko Fisik',
+        desc: 'Pembeli langsung datang ke store atau bazar? Input transaksi di POS dalam hitungan detik dan omzet hari itu langsung masuk Dashboard.',
+        badge: 'Tanpa Potongan Admin'
+      }
+    };
+
+    function selectChannel(key, btn) {
+      document.querySelectorAll('.channel-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ch-title').textContent = channelData[key].title;
+      document.getElementById('ch-desc').textContent = channelData[key].desc;
+      document.getElementById('ch-badge').textContent = channelData[key].badge;
+    }
+
+    // Auto-play 3 Langkah yang Saling Terhubung
+    let activeStep = 0;
+    const flowSteps = document.querySelectorAll('.flow-step');
+    const flowDots = document.querySelectorAll('.flow-dot');
+    let flowTimer;
+
+    function setActiveStep(index) {
+      activeStep = index;
+      flowSteps.forEach((step, i) => {
+        step.classList.remove('is-active');
+        void step.offsetWidth;
+        if (i === index) step.classList.add('is-active');
+      });
+
+      flowDots.forEach((dot, i) => {
+        if (i === index) {
+          dot.classList.remove('w-2', 'bg-white/40');
+          dot.classList.add('w-7', 'bg-emerald-400');
+        } else {
+          dot.classList.remove('w-7', 'bg-emerald-400');
+          dot.classList.add('w-2', 'bg-white/40');
+        }
+      });
+
+      resetFlowTimer();
+    }
+
+    function resetFlowTimer() {
+      clearInterval(flowTimer);
+      flowTimer = setInterval(() => {
+        setActiveStep((activeStep + 1) % flowSteps.length);
+      }, 3200);
+    }
+
+    const flowWrapper = document.getElementById('flowStepsWrapper');
+    if (flowWrapper) {
+      flowWrapper.addEventListener('mouseenter', () => clearInterval(flowTimer));
+      flowWrapper.addEventListener('mouseleave', () => resetFlowTimer());
+      resetFlowTimer();
+    }
+  </script>
 </body>
 </html><?php /**PATH C:\laragon\www\vintagely-project\resources\views/welcome.blade.php ENDPATH**/ ?>
