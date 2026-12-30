@@ -1,5 +1,5 @@
 <?php $__env->startSection('title', 'Dashboard'); ?>
-<?php $__env->startSection('page_title', 'Dashboard Laba-Rugi'); ?>
+<?php $__env->startSection('page_title', 'Dashboard Vintagely'); ?>
 <?php $__env->startSection('page_subtitle', 'Ringkasan stok satuan, penjualan lintas saluran, dan profit bersih.'); ?>
 
 <?php $__env->startSection('topbar_actions'); ?>

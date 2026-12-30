@@ -70,3 +70,135 @@
 .dark input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
 }
+
+/* ===== Tombol Keluar Akun (Sidebar) ===== */
+.btn-logout {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-logout:hover {
+  background-color: #ffe4e6;
+  color: #e11d48;
+}
+.dark .btn-logout:hover {
+  background-color: rgba(159, 18, 57, 0.25);
+  color: #fb7185;
+}
+
+/* ===== Kartu Cara Kerja (Landing Page) ===== */
+.step-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.step-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.step-card:hover {
+  transform: translateY(-6px);
+  border-color: #93c5fd !important;
+  box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.15);
+}
+.step-card:hover::before {
+  transform: scaleX(1);
+}
+.step-watermark {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #f1f5f9;
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.step-card:hover .step-watermark {
+  color: #dbeafe;
+  transform: scale(1.05);
+}
+.dark .step-watermark {
+  color: rgba(255, 255, 255, 0.05);
+}
+.dark .step-card:hover .step-watermark {
+  color: rgba(59, 130, 246, 0.15);
+}
+.step-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: #2563eb;
+  color: #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.step-card:hover .step-badge {
+  transform: scale(1.1);
+  background-color: #1d4ed8;
+}
+
+/* ===== Footer Minimalis ala Referensi ===== */
+.footer-bg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #0f172a;
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .footer-bg-art {
+  color: #60a5fa;
+}
+.dark .vintagely-footer {
+  background-color: rgb(15 23 42);
+  border-color: rgb(51 65 85);
+}
+.dark .footer-logo-shadow {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.dark .footer-divider {
+  background-color: rgb(51 65 85);
+}
+
+/* Toggle Switch Night Mode */
+.theme-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  transition: background-color 0.25s ease;
+}
+.theme-switch-thumb {
+  position: absolute;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
+}
+.dark .theme-switch-track {
+  background-color: #2563eb;
+}
+.dark .theme-switch-thumb {
+  transform: translateX(18px);
+}

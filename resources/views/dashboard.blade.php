@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Dashboard')
-@section('page_title', 'Dashboard Laba-Rugi')
+@section('page_title', 'Dashboard Vintagely')
 @section('page_subtitle', 'Ringkasan stok satuan, penjualan lintas saluran, dan profit bersih.')
 
 @section('topbar_actions')
